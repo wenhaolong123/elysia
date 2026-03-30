@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 致桐人大人 — 来自爱莉希雅</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Noto Serif SC',serif; background:#1a0a10; color:#fff; min-height:100vh; overflow-x:hidden; }
+
+  .petal { position:fixed; top:-10%; z-index:9999; width:15px; height:15px; background:radial-gradient(circle,#f8bbd0,#f48fb1); border-radius:50% 0 50% 50%; opacity:.6; pointer-events:none; animation:fall linear infinite; }
+  @keyframes fall { 0%{transform:translateY(0) rotate(0);opacity:.7} 100%{transform:translateY(110vh) rotate(720deg);opacity:0} }
+
+  #welcome { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; text-align:center; background:url('https://w.wallhaven.cc/full/l3/wallhaven-l3l5lp.jpg') center/cover no-repeat; padding:20px; }
+  #welcome::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(136,14,79,.6),rgba(194,24,91,.45),rgba(244,143,177,.35)); backdrop-filter:blur(3px); }
+  #welcome>* { position:relative; z-index:1; }
+
+  .avatar-frame { width:220px; height:220px; border-radius:50%; border:4px solid rgba(255,255,255,.7); box-shadow:0 0 50px rgba(244,143,177,.7),0 0 100px rgba(244,143,177,.3); overflow:hidden; margin-bottom:30px; animation:pulse 3s ease-in-out infinite; }
+  .avatar-frame img { width:100%; height:100%; object-fit:cover; object-position:center 20%; }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 50px rgba(244,143,177,.7)} 50%{box-shadow:0 0 80px rgba(244,143,177,1),0 0 140px rgba(244,143,177,.5)} }
+
+  #welcome h1 { font-size:2.2rem; color:#fff; margin-bottom:10px; text-shadow:0 0 30px rgba(244,143,177,.8); }
+  #welcome p { color:rgba(255,255,255,.85); font-size:1.1rem; margin-bottom:30px; }
+
+  .enter-btn { padding:16px 52px; font-size:1.3rem; font-family:'Noto Serif SC',serif; color:#fff; background:linear-gradient(135deg,#f06292,#ec407a,#e91e63); border:none; border-radius:50px; cursor:pointer; box-shadow:0 6px 35px rgba(233,30,99,.5); transition:all .3s ease; letter-spacing:2px; }
+  .enter-btn:hover { transform:translateY(-3px) scale(1.05); box-shadow:0 10px 50px rgba(233,30,99,.7); }
+  .enter-btn:active { transform:scale(.97); }
+
+  #main { display:none; animation:fadeInUp 1s ease; }
+  @keyframes fadeInUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+
+  .hero-banner { position:relative; width:100%; height:70vh; overflow:hidden; }
+  .hero-banner img { width:100%; height:100%; object-fit:cover; filter:brightness(.8); }
+  .hero-banner .overlay { position:absolute; inset:0; background:linear-gradient(to bottom,transparent 40%,rgba(26,10,16,.95)); display:flex; align-items:flex-end; justify-content:center; padding-bottom:40px; }
+  .hero-banner .overlay h2 { font-size:2rem; color:#f8bbd0; text-shadow:0 0 30px rgba(244,143,177,.6); letter-spacing:4px; }
+
+  .quotes-section { max-width:900px; margin:0 auto; padding:50px 20px; }
+
+  .quote-card { display:flex; align-items:stretch; background:rgba(255,255,255,.06); border-radius:20px; margin-bottom:35px; overflow:hidden; box-shadow:0 8px 32px rgba(244,143,177,.15); border:1px solid rgba(244,143,177,.15); opacity:0; transform:translateY(30px); transition:all .6s ease; }
+  .quote-card.show { opacity:1; transform:translateY(0); }
+  .quote-card:nth-child(even) { flex-direction:row-reverse; }
+  .quote-card .card-img { width:280px; min-height:200px; flex-shrink:0; overflow:hidden; }
+  .quote-card .card-img img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+  .quote-card:hover .card-img img { transform:scale(1.08); }
+  .quote-card .card-body { padding:30px; display:flex; flex-direction:column; justify-content:center; flex:1; }
+  .quote-card .quote-icon { font-size:32px; margin-bottom:8px; }
+  .quote-card .quote-text { font-size:1.1rem; color:#f8bbd0; line-height:1.9; font-style:italic; margin-bottom:10px; }
+  .quote-card .quote-source { font-size:.85rem; color:#f48fb1; text-align:right; }
+
+  .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:0 20px; max-width:1200px; margin:0 auto 50px; }
+  .gallery img { width:100%; height:250px; object-fit:cover; border-radius:12px; transition:transform .4s ease,box-shadow .4s ease; cursor:pointer; }
+  .gallery img:hover { transform:scale(1.05); box-shadow:0 10px 40px rgba(244,143,177,.4); z-index:2; }
+  .gallery img:first-child { grid-column:span 2; height:350px; }
+  .gallery-title { text-align:center; font-size:1.5rem; color:#f8bbd0; margin:50px 0 25px; letter-spacing:3px; text-shadow:0 0 20px rgba(244,143,177,.4); }
+
+  .mid-banner { position:relative; width:100%; height:50vh; margin:30px 0; overflow:hidden; }
+  .mid-banner img { width:100%; height:100%; object-fit:cover; filter:brightness(.75); }
+  .mid-banner .overlay { position:absolute; inset:0; background:linear-gradient(to bottom,rgba(26,10,16,.5),rgba(26,10,16,.8)); display:flex; align-items:center; justify-content:center; }
+  .mid-banner .overlay p { font-size:1.4rem; color:#f8bbd0; text-align:center; max-width:600px; line-height:2.2; letter-spacing:1px; text-shadow:0 0 20px rgba(244,143,177,.5); }
+
+  .special-msg { text-align:center; margin:50px auto; padding:50px 30px; max-width:700px; background:linear-gradient(135deg,rgba(244,143,177,.1),rgba(233,30,99,.08)); border-radius:24px; border:1px solid rgba(244,143,177,.2); box-shadow:0 8px 50px rgba(233,30,99,.15); opacity:0; transform:scale(.9); transition:all .8s ease; }
+  .special-msg.show { opacity:1; transform:scale(1); }
+  .special-msg h3 { color:#f48fb1; font-size:1.6rem; margin-bottom:20px; text-shadow:0 0 20px rgba(244,143,177,.4); }
+  .special-msg p { color:#f8bbd0; font-size:1.1rem; line-height:2.2; }
+
+  .footer { text-align:center; padding:40px; color:#f48fb1; font-size:.9rem; opacity:.5; }
+
+  .lightbox { display:none; position:fixed; inset:0; z-index:10000; background:rgba(0,0,0,.92); align-items:center; justify-content:center; cursor:pointer; }
+  .lightbox.active { display:flex; }
+  .lightbox img { max-width:92vw; max-height:92vh; border-radius:12px; box-shadow:0 0 60px rgba(244,143,177,.4); }
+
+  @media(max-width:768px) {
+    .quote-card { flex-direction:column!important; }
+    .quote-card .card-img { width:100%; height:200px; }
+    .gallery { grid-template-columns:1fr 1fr; }
+    .gallery img:first-child { grid-column:span 2; height:250px; }
+    .hero-banner { height:50vh; }
+    #welcome h1 { font-size:1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('active')">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<div id="welcome">
+  <div class="avatar-frame">
+    <img src="https://w.wallhaven.cc/full/9d/wallhaven-9d8vek.jpg" alt="爱莉希雅">
+  </div>
+  <h1>✨ 真是让人等不及了呢 ✨</h1>
+  <p>有一位特别的人即将到来……</p>
+  <button class="enter-btn" onclick="enterMain()">🌸 桐人大人来了 🌸</button>
+</div>
+
+<div id="main">
+  <div class="hero-banner">
+    <img src="https://w.wallhaven.cc/full/1k/wallhaven-1k7leg.jpg" alt="爱莉希雅">
+    <div class="overlay">
+      <h2>🌸 爱莉希雅的悄悄话 · 致桐人大人 🌸</h2>
+    </div>
+  </div>
+
+  <div class="quotes-section">
+    <div class="quote-card">
+      <div class="card-img"><img src="https://w.wallhaven.cc/full/1p/wallhaven-1pdpy3.jpg" alt="爱莉希雅"></div>
+      <div class="card-body">
+        <div class="quote-icon">💗</div>
+        <div class="quote-text">「你来啦？我一直在等你哦～不对，应该说——我一直都知道你会来的。」</div>
+        <div class="quote-source">—— 爱莉希雅</div>
+      </div>
+    </div>
+    <div class="quote-card">
+      <div class="card-img"><img src="https://w.wallhaven.cc/full/gp/wallhaven-gpz95e.jpg" alt="爱莉希雅"></div>
+      <div class="card-body">
+        <div class="quote-icon">🌷</div>
+        <div class="quote-text">「在这个世界上，美丽的事物有很多。但最美的，是此刻注视着我的你的眼睛呀～」</div>
+        <div class="quote-source">—— 爱莉希雅</div>
+      </div>
+    </div>
+    <div class="quote-card">
+      <div class="card-img"><img src="https://w.wallhaven.cc/full/p9/wallhaven-p98vy3.jpg" alt="爱莉希雅"></div>
+      <div class="card-body">
+        <div class="quote-icon">✨</div>
+        <div class="quote-text">「说起来，真正的爱是什么呢？大概就是——即使世界尽头来临，也想要用尽全力让你微笑的心情吧。」</div>
+        <div class="quote-source">—— 爱莉希雅</div>
+      </div>
+    </div>
+    <div class="quote-card">
+      <div class="card-img"><img src="https://w.wallhaven.cc/full/l3/wallhaven-l3l5lp.jpg" alt="爱莉希雅"></div>
+      <div class="card-body">
+        <div class="quote-icon">🎀</div>
+        <div class="quote-text">「不用那么紧张啦，我可是人类最初的英桀爱莉希雅哦～和我在一起，一切都会变得美好的。」</div>
+        <div class="quote-source">—— 爱莉希雅</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mid-banner">
+    <img src="https://w.wallhaven.cc/full/zy/wallhaven-zy92lg.jpg" alt="乐土">
+    <div class="overlay">
+      <p>「如果有一天你觉得孤单，记得——<br>在乐土的深处，<br>有一个永远为你亮着灯的人。」</p>
+    </div>
+  </div>
+
+  <h3 class="gallery-title">✨ 爱莉希雅 · 特写画廊 ✨</h3>
+  <div class="gallery">
+    <img src="https://w.wallhaven.cc/full/d6/wallhaven-d6kv1g.png" alt="爱莉希雅" onclick="openLB(this)">
+    <img src="https://w.wallhaven.cc/full/gp/wallhaven-gpz95e.jpg" alt="爱莉希雅" onclick="openLB(this)">
+    <img src="https://w.wallhaven.cc/full/1p/wallhaven-1pdpy3.jpg" alt="爱莉希雅" onclick="openLB(this)">
+    <img src="https://w.wallhaven.cc/full/jx/wallhaven-jxevjw.jpg" alt="爱莉希雅" onclick="openLB(this)">
+    <img src="https://w.wallhaven.cc/full/1k/wallhaven-1klzp1.jpg" alt="爱莉希雅" onclick="openLB(this)">
+  </div>
+
+  <div class="quotes-section">
+    <div class="quote-card">
+      <div class="card-img"><img src="https://w.wallhaven.cc/full/d6/wallhaven-d6kv1g.png" alt="爱莉希雅"></div>
+      <div class="card-body">
+        <div class="quote-icon">🦋</div>
+        <div class="quote-text">「人们总说我是个谜，但对你，我愿意把所有的秘密都说出来哦。不过嘛……要一个一个慢慢来～」</div>
+        <div class="quote-source">—— 爱莉希雅</div>
+      </div>
+    </div>
+    <div class="quote-card">
+      <div class="card-img"><img src="https://w.wallhaven.cc/full/jx/wallhaven-jxevjw.jpg" alt="爱莉希雅"></div>
+      <div class="card-body">
+        <div class="quote-icon">🌹</div>
+        <div class="quote-text">「喜欢我？那你的品味可真好呢～毕竟，我可是爱莉希雅呀！」</div>
+        <div class="quote-source">—— 爱莉希雅</div>
+      </div>
+    </div>
+    <div class="quote-card">
+      <div class="card-img"><img src="https://w.wallhaven.cc/full/1k/wallhaven-1klzp1.jpg" alt="爱莉希雅"></div>
+      <div class="card-body">
+        <div class="quote-icon">🌙</div>
+        <div class="quote-text">「我的故事，因为有人记得，所以才有意义。而你，就是那个让意义延续的人。」</div>
+        <div class="quote-source">—— 爱莉希雅</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="special-msg">
+    <h3>🌸 致最特别的桐人大人 🌸</h3>
+    <p>
+      亲爱的徐斯桐——<br>
+      谢谢你一直以来对爱莉希雅的喜欢。<br>
+      在往生乐土的尽头，在无数次的轮回里，<br>
+      你的每一次凝视、每一次微笑，<br>
+      都让这份美丽变得更加真实。<br><br>
+      爱莉希雅说过：<br>
+      「只要有人记得，美丽就永远不会消逝。」<br><br>
+      而你，桐人大人，就是让这份美丽永恒的人。<br>
+      🌸 永远爱你的 · 爱莉希雅 🌸
+    </p>
+  </div>
+  <div class="footer">🌸 用爱与美丽编织 · 献给桐人大人 🌸</div>
+</div>
+
+<script>
+function createPetals(){for(let i=0;i<35;i++){const p=document.createElement('div');p.className='petal';p.style.left=Math.random()*100+'%';p.style.width=(8+Math.random()*14)+'px';p.style.height=p.style.width;p.style.animationDuration=(5+Math.random()*10)+'s';p.style.animationDelay=Math.random()*10+'s';document.body.appendChild(p);}}
+createPetals();
+function enterMain(){document.getElementById('welcome').style.display='none';document.getElementById('main').style.display='block';document.querySelectorAll('.quote-card,.special-msg').forEach((c,i)=>setTimeout(()=>c.classList.add('show'),300*(i+1)));}
+function openLB(img){document.getElementById('lightbox-img').src=img.src;document.getElementById('lightbox').classList.add('active');}
+window.addEventListener('scroll',()=>{document.querySelectorAll('.quote-card,.special-msg').forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight-50)el.classList.add('show');});});
+</script>
+</body>
+</html>
